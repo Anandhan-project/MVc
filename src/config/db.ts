@@ -14,8 +14,8 @@ dotenv.config();
         pool: {
             max:10,
             min:0,
-            acquire:30000,
-            idle:10000
+            acquire:30000,   //If all connections are busy, and a new request comes in,how long Sequelize will wait for a connection to free up before giving up.
+            idle:10000       // If a connection sits in the pool doing absolutely nothing for 10 seconds, Sequelize will close it
         }
     }
 );
